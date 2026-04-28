@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Preland 1</title>
+    <style>
+    :root {
+        --bg: #050805;
+        --green: #65e22f;
+        --yellow: #ffd400;
+        --muted: #a9b2a9;
+        --line: rgba(255, 255, 255, .12)
+    }
+
+    * {
+        box-sizing:border-box
+    }
+
+    body {
+        margin: 0;
+        background: radial-gradient(circle at 20% 0%, rgba(101, 226, 47, .18), transparent 30%), linear-gradient(#050805, #071007);
+        color: #fff;
+        font-family: Arial, sans-serif
+    }
+
+    body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: .08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    }
+
+    .page {
+        max-width: 430px;
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 16px 14px 34px;
+        overflow: hidden
+    }
+
+    .logo {
+        font-size: 34px;
+        font-weight:900
+    }
+
+    .logo .chill {
+        color: var(--yellow);
+        text-shadow:0 0 18px rgba(255, 212, 0, .4)
+    }
+
+    .logo .bet {
+        color: #fff;
+        background: linear-gradient(90deg, #078842 0 33%, #fff 33% 66%, #d91522 66%);
+        border-radius: 8px;
+        padding: 0 8px
+    }
+
+    .kicker {
+        display: inline-block;
+        color: var(--green);
+        font-weight: 900;
+        font-size: 13px;
+        background: rgba(101, 226, 47, .12);
+        border: 1px solid rgba(101, 226, 47, .3);
+        padding: 8px 11px;
+        border-radius: 999px;
+        margin-top: 16px
+    }
+
+    h1 {
+        font-size: 38px;
+        line-height: .98;
+        margin: 14px 0 12px;
+        letter-spacing:-1px
+    }
+
+    h2 {
+        font-size: 24px;
+        line-height: 1.05;
+        margin:0 0 12px
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.45;
+        color: #e8eee8;
+        margin:0 0 14px
+    }
+
+    .accent {
+        color: var(--green);
+        font-weight:900
+    }
+
+    .yellow {
+        color: var(--yellow);
+        font-weight: 900
+    }
+
+    .card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .035));
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 16px;
+        margin: 14px 0;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, .28)
+    }
+
+    .cta {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: linear-gradient(#79f33d, #37ad1d);
+        color: #061006;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: 950;
+        padding: 16px 18px;
+        border-radius: 16px;
+        box-shadow: 0 0 22px rgba(101, 226, 47, .32);
+        margin: 16px 0 8px
+    }
+
+    .offer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin:14px 0
+    }
+
+    .offer div {
+        background: #080d08;
+        border: 1px solid rgba(101, 226, 47, .35);
+        border-radius: 16px;
+        padding: 12px;
+        text-align:center
+    }
+
+    .offer b {
+        display: block;
+        font-size: 36px;
+        line-height: 1;
+        color:var(--yellow)
+    }
+
+    .offer span {
+        display: block;
+        font-size: 13px;
+        font-weight: 900;
+        text-transform: uppercase;
+        margin-top: 4px
+    }
+
+    .step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: rgba(255, 255, 255, .05);
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        margin:10px 0
+    }
+
+    .num {
+        min-width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--green);
+        color: #061006;
+        font-weight: 950
+    }
+
+    .disclaimer {
+        font-size: 12px;
+        color: #98a398;
+        text-align: center;
+        margin-top:16px
+    }
+
+    .phone-shot {
+        background: #0b0f0b;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 24px;
+        padding: 10px;
+        margin: 16px 0;
+        transform: rotate(-.6deg)
+    }
+
+    .fb-card {
+        background: #f7f7f7;
+        color: #111;
+        border-radius: 18px;
+        padding:14px
+    }
+
+    .fb-top {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom:10px
+    }
+
+    .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background:linear-gradient(135deg, #222, #888)
+    }
+
+    .fb-name {
+        font-weight:900
+    }
+
+    .fb-time {
+        color: #65676b;
+        font-size:13px
+    }
+
+    .fb-post {
+        font-size: 23px;
+        line-height: 1.12;
+        margin:12px 0 10px
+    }
+
+    .reactions {
+        display: flex;
+        justify-content: space-between;
+        color: #65676b;
+        font-size: 14px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom:9px
+    }
+
+    .actions {
+        display: flex;
+        justify-content: space-around;
+        color: #65676b;
+        font-weight: 700;
+        border-bottom: 1px solid #ddd;
+        padding:9px 0
+    }
+
+    .comment {
+        display: flex;
+        gap: 8px;
+        margin:10px 0
+    }
+
+    .comment .avatar {
+        width: 34px;
+        height:34px
+    }
+
+    .bubble {
+        background: #e9ebee;
+        border-radius: 16px;
+        padding: 9px 11px;
+        font-size:15px
+    }
+
+    .bubble b {
+        display:block
+    }
+
+    .pin {
+        background: #e8f1ff !important
+    }
+
+    .chat {
+        background: #07100f;
+        border-radius: 24px;
+        padding: 12px;
+        border:1px solid rgba(255, 255, 255, .10)
+    }
+
+    .chat-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 4px 12px;
+        border-bottom:1px solid rgba(255, 255, 255, .08)
+    }
+
+    .msg {
+        max-width: 86%;
+        padding: 10px 12px;
+        border-radius: 15px;
+        margin: 10px 0;
+        font-size: 15px;
+        line-height: 1.25;
+        background: #202a2b;
+        color: #fff;
+        border-top-left-radius: 4px
+    }
+
+    .story {
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 28px;
+        padding: 14px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+        position:relative
+    }
+
+    .story:before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 12px;
+        right: 12px;
+        height: 3px;
+        border-radius: 9px;
+        background:rgba(255, 255, 255, .4)
+    }
+
+    .story-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin:12px 0 16px
+    }
+
+    .story-photo {
+        height: 250px;
+        border-radius: 22px;
+        background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .25), transparent 18%), linear-gradient(135deg, #161616, #43372b 50%, #111);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 18px;
+        font-weight: 900;
+        font-size: 22px;
+        text-align:center
+    }
+
+    .stroke {
+        display: inline-block;
+        background: #111;
+        padding: 6px 10px;
+        border-radius:10px
+    }
+
+    .highlight {
+        display: inline-block;
+        background: var(--green);
+        color: #061006;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-weight: 950
+    }
+
+    .review {
+        background: #fff;
+        color: #111;
+        border-radius: 18px;
+        padding: 14px;
+        margin:10px 0
+    }
+
+    .review p {
+        color:#222
+    }
+
+    .stars {
+        color: #ffb400
+    }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="logo">
+            <span class="chill">Chill</span>
+            <span class="bet">bet</span>
+        </div>
+        <span class="kicker">🔥 Publicación viral</span>
+        <h1>
+            ¿Alguien ya probó 
+            <span class="accent">Aztec Gems?</span>
+             👀
+        </h1>
+        <p>Todo empezó con un comentario. La gente preguntaba si era real… y varios dijeron que sí les dieron el bono al entrar.</p>
+        <section class="phone-shot">
+            <div class="fb-card">
+                <div class="fb-top">
+                    <div class="avatar"></div>
+                    <div>
+                        <div class="fb-name">Diego Hernández</div>
+                        <div class="fb-time">2 h · 🌎</div>
+                    </div>
+                </div>
+                <div class="fb-post">¿Alguien ya probó Aztec Gems? 👀</div>
+                <div class="reactions">
+                    <span>👍 ❤️ 😆 67</span>
+                    <span>32 comentarios</span>
+                </div>
+                <div class="actions">
+                    <span>👍 Me gusta</span>
+                    <span>💬 Comentar</span>
+                    <span>↗ Compartir</span>
+                </div>
+                <div class="comment">
+                    <div class="avatar"></div>
+                    <div class="bubble">
+                        <b>Carlos M.</b>
+                        Sí, está raro pero engancha 😂
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="avatar"></div>
+                    <div class="bubble">
+                        <b>Fernanda L.</b>
+                        Yo entré por curiosidad y me quedé más tiempo 😅
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="avatar"></div>
+                    <div class="bubble">
+                        <b>Luis R.</b>
+                        A mí me dieron 
+                        <span class="accent">525 giros gratis</span>
+                         😳🔥
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="avatar"></div>
+                    <div class="bubble">
+                        <b>Majo P.</b>
+                        Y también hay 
+                        <span class="yellow">300% de bono</span>
+                         si depositas 👀
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="avatar"></div>
+                    <div class="bubble pin">
+                        <b>Chillbet · Admin</b>
+                        🎁 Nuevos usuarios reciben 
+                        <span class="accent">300% + 525 GIROS GRATIS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>No es como los otros 😏</h2>
+            <p>Aztec Gems Megaways cambia en cada giro y por eso muchos entran “solo a ver”… pero terminan quedándose más tiempo.</p>
+            <div class="offer">
+                <div>
+                    <b>300%</b>
+                    <span>Bono</span>
+                </div>
+                <div>
+                    <b style="color:var(--green)">525</b>
+                    <span>Giros gratis</span>
+                </div>
+            </div>
+            <a class="cta" data-pwa>VER MÁS</a>
+        </section>
+        <section class="card">
+            <h2>Empieza en 3 pasos</h2>
+            <div class="step">
+                <div class="num">1</div>
+                <div>
+                    <b>Regístrate</b>
+                    <br>
+                    <span style="color:var(--muted)">Crea tu cuenta en segundos.</span>
+                </div>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <div>
+                    <b>Activa tu bono</b>
+                    <br>
+                    <span style="color:var(--muted)">Recibe 300% + 525 giros gratis.</span>
+                </div>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <div>
+                    <b>Prueba Aztec Gems</b>
+                    <br>
+                    <span style="color:var(--muted)">Juega directo desde tu celular.</span>
+                </div>
+            </div>
+        </section>
+        <a class="cta" data-pwa>ACTIVAR BONO</a>
+        <p class="disclaimer">Solo para mayores de 18 años. Juego de entretenimiento. Juega responsablemente.</p>
+    </main>
+    <script>
+    document.querySelectorAll("a[data-pwa]").forEach(a => a.href = "https://TU-LINK-PWA-AQUI.com");
+    </script>
+</body>
+</html>
